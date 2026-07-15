@@ -1,0 +1,88 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -3502,68 +3502,46 @@
+               {/* ACTION BUTTONS */}
+-              <div className={`w-full max-w-xl h-auto p-2 md:p-2.5 border rounded-2xl md:rounded-3xl shadow-xl flex items-center justify-center gap-2 md:gap-3 ${activeTheme.containerBg} backdrop-blur-md flex-none mb-1`}>
++              <div className={`w-full max-w-sm mx-auto h-auto p-2.5 border rounded-full shadow-xl flex items-center justify-between gap-3 ${activeTheme.containerBg} backdrop-blur-md flex-none mb-2 md:mb-4 px-6`}>
+                 {/* 1. TUBE ACTION */}
+                 <button
+                   id="booster-button-extra-tube"
+                   onClick={() => {
+                     audio.playClick();
+                     setBoosterPrompt('tube');
+                   }}
+-                  className="flex-1 h-10 md:h-12 flex items-center justify-center gap-1.5 text-[10px] md:text-[11.5px] uppercase font-black transition-all cursor-pointer border-b-2 rounded-xl md:rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-500 text-neutral-950 border-cyan-705 font-extrabold shadow hover:brightness-110 active:translate-y-0.5"
+-                  title="Unlock auxiliary Tube"
++                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center transition-all cursor-pointer rounded-full bg-gradient-to-tr from-cyan-400 to-sky-500 text-neutral-950 border-[3px] border-cyan-200/50 shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95"
++                  title="Unlock auxiliary Tube (1k coins)"
+                 >
+-                  <PlusCircle className="w-3.5 h-3.5 md:w-4 md:h-4 stroke-[3.5]" />
+-                  <span>Extra</span>
+-                  <span className="text-[8px] md:text-[9.5px] opacity-80 font-mono">1k</span>
++                  <PlusCircle className="w-6 h-6 md:w-7 md:h-7 stroke-[2.5]" />
+                 </button>
+ 
+                 {/* 2. UNDO ACTION */}
+                 <button
+                   onClick={handleUndo}
+-                  className={`flex-1 h-10 md:h-12 flex items-center justify-center gap-1.5 text-[10px] md:text-[11.5px] uppercase font-black transition-all cursor-pointer border-b-2 rounded-xl md:rounded-2xl ${
++                  className={`w-12 h-12 md:w-14 md:h-14 flex items-center justify-center transition-all cursor-pointer rounded-full border-[3px] shadow-lg ${
+                     history.length > 0
+-                      ? 'bg-amber-400 text-neutral-950 border-amber-600 shadow hover:brightness-110 active:translate-y-0.5'
+-                      : 'bg-neutral-800/40 text-neutral-500 border-neutral-800/10 opacity-40 cursor-not-allowed'
++                      ? 'bg-gradient-to-tr from-amber-400 to-yellow-300 text-neutral-950 border-amber-200/50 shadow-amber-500/30 hover:scale-105 active:scale-95'
++                      : 'bg-neutral-800/60 text-neutral-500 border-neutral-700/50 shadow-none opacity-50 cursor-not-allowed'
+                   }`}
+-                  title="Spend 50 coins to Undo"
++                  title="Undo last move (50 coins)"
+                 >
+-                  <Undo className="w-3.5 h-3.5 md:w-4 md:h-4 stroke-[3.5]" />
+-                  <span>Undo</span>
+-                  <span className="text-[8px] md:text-[9.5px] opacity-80 font-mono">50</span>
++                  <Undo className="w-6 h-6 md:w-7 md:h-7 stroke-[2.5]" />
+                 </button>
+ 
+                 {/* 3. HINT ACTION */}
+                 <button
+                   onClick={() => {
+                     if (isHintActive) {
+                       handleToggleHint();
+                     } else {
+                       audio.playClick();
+                       setBoosterPrompt('hint');
+                     }
+                   }}
+-                  className={`flex-1 h-10 md:h-12 flex items-center justify-center gap-1.5 text-[10px] md:text-[11.5px] uppercase font-black border-b-2 rounded-xl md:rounded-2xl transition-all cursor-pointer ${
++                  className={`w-12 h-12 md:w-14 md:h-14 flex items-center justify-center transition-all cursor-pointer rounded-full border-[3px] shadow-lg hover:scale-105 active:scale-95 ${
+                     isHintActive
+-                      ? 'bg-emerald-500 text-white border-emerald-700 shadow animate-pulse'
+-                      : 'bg-amber-400 text-neutral-950 border-amber-600 shadow hover:brightness-110 active:translate-y-0.5'
++                      ? 'bg-emerald-500 text-white border-emerald-300/50 shadow-emerald-500/40 animate-pulse'
++                      : 'bg-gradient-to-tr from-amber-400 to-yellow-300 text-neutral-950 border-amber-200/50 shadow-amber-500/30'
+                   }`}
+-                  title="Show visual hints"
++                  title="Show visual hints (200 coins)"
+                 >
+-                  <HelpCircle className="w-3.5 h-3.5 md:w-4 md:h-4 stroke-[3.5]" />
+-                  <span>{isHintActive ? 'Hide' : 'Hint'}</span>
+-                  {!isHintActive && <span className="text-[8px] md:text-[9.5px] opacity-80 font-mono">200</span>}
++                  <HelpCircle className="w-6 h-6 md:w-7 md:h-7 stroke-[2.5]" />
+                 </button>
+ 
+                 {/* 4. SKIP ACTION */}
+                 <button
+                   onClick={() => {
+                     audio.playClick();
+                     setBoosterPrompt('skip');
+                   }}
+-                  className="flex-1 h-10 md:h-12 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-550 text-white border-b-2 border-indigo-905 rounded-xl md:rounded-2xl flex items-center justify-center gap-1.5 text-[10px] md:text-[11.5px] uppercase font-black cursor-pointer shadow transition hover:brightness-110 active:translate-y-0.5"
+-                  title="Skip level"
++                  className="w-12 h-12 md:w-14 md:h-14 flex items-center justify-center transition-all cursor-pointer rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-white border-[3px] border-purple-300/50 shadow-lg shadow-purple-500/30 hover:scale-105 active:scale-95"
++                  title="Skip level (2k coins)"
+                 >
+-                  <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 stroke-[3.5]" />
+-                  <span>Skip</span>
+-                  <span className="text-[8px] md:text-[9.5px] opacity-80 font-mono">2k</span>
++                  <ArrowRight className="w-6 h-6 md:w-7 md:h-7 stroke-[2.5]" />
+                 </button>
+               </div>

@@ -1,0 +1,28 @@
+--- src/components/Bottle.tsx
++++ src/components/Bottle.tsx
+@@ -23,3 +23,3 @@
+ 
+-export const Bottle: React.FC<BottleProps> = ({
++const BottleComponent: React.FC<BottleProps> = ({
+   bottle,
+@@ -208,2 +208,26 @@
+   );
+ };
++
++export const Bottle = React.memo(BottleComponent, (prevProps, nextProps) => {
++  return (
++    prevProps.bottle === nextProps.bottle &&
++    prevProps.isSelected === nextProps.isSelected &&
++    prevProps.isHintSource === nextProps.isHintSource &&
++    prevProps.isHintTarget === nextProps.isHintTarget &&
++    prevProps.pourAngle === nextProps.pourAngle &&
++    prevProps.pourOffset === nextProps.pourOffset &&
++    prevProps.isStreamActive === nextProps.isStreamActive &&
++    prevProps.streamColor === nextProps.streamColor &&
++    prevProps.vesselStyle === nextProps.vesselStyle &&
++    prevProps.skinGlowColor === nextProps.skinGlowColor &&
++    prevProps.isGiant === nextProps.isGiant &&
++    prevProps.isCompact === nextProps.isCompact &&
++    prevProps.isDarkTheme === nextProps.isDarkTheme
++  );
++});

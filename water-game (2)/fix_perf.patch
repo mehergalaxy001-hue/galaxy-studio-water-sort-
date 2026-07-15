@@ -1,0 +1,83 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -322,3 +322,4 @@
+   useEffect(() => {
++    if (status !== 'home') return;
+     const interval = setInterval(() => {
+       setCurrentTime(Date.now());
+@@ -326,3 +327,3 @@
+     return () => clearInterval(interval);
+-  }, []);
++  }, [status]);
+ 
+@@ -410,2 +411,4 @@
+   // 10-level Milestone states
++  const needleValueRef = useRef<number>(50);
++  const needleDirRef = useRef<number>(1);
+   const [milestoneNeedleValue, setMilestoneNeedleValue] = useState<number>(50);
+@@ -413,2 +416,3 @@
+   const [isMilestoneSpinning, setIsMilestoneSpinning] = useState<boolean>(true);
++  const needleElemRef = useRef<HTMLDivElement>(null);
+   const [isMilestoneBoxOpened, setIsMilestoneBoxOpened] = useState<boolean>(false);
+@@ -741,13 +745,21 @@
+   useEffect(() => {
+     if (status !== 'won' || !isMilestoneSpinning || currentLevel % 10 !== 0) return;
+-    const interval = setInterval(() => {
+-      setMilestoneNeedleValue((prev) => {
+-        let next = prev + milestoneNeedleDir * 4.5; // Speed of needle oscillation
+-        if (next >= 97) {
+-          next = 97;
+-          setMilestoneNeedleDir(-1);
+-        } else if (next <= 3) {
+-          next = 3;
+-          setMilestoneNeedleDir(1);
+-        }
+-        return next;
+-      });
+-    }, 20);
+-    return () => clearInterval(interval);
+-  }, [status, isMilestoneSpinning, milestoneNeedleDir, currentLevel]);
++    let animationFrameId: number;
++    let lastTime = performance.now();
++    const animate = (time: number) => {
++      const delta = Math.min(time - lastTime, 50);
++      lastTime = time;
++      let next = needleValueRef.current + needleDirRef.current * 4.5 * (delta / 20);
++      if (next >= 97) {
++        next = 97;
++        needleDirRef.current = -1;
++      } else if (next <= 3) {
++        next = 3;
++        needleDirRef.current = 1;
++      }
++      needleValueRef.current = next;
++      if (needleElemRef.current) {
++        needleElemRef.current.style.left = `${next}%`;
++      }
++      animationFrameId = requestAnimationFrame(animate);
++    };
++    animationFrameId = requestAnimationFrame(animate);
++    return () => cancelAnimationFrame(animationFrameId);
++  }, [status, isMilestoneSpinning, currentLevel]);
+ 
+@@ -3740,4 +3752,5 @@
+                         <div 
+-                          className="absolute -top-1 transition-all duration-75 flex flex-col items-center transform -translate-x-1/2"
+-                          style={{ left: `${milestoneNeedleValue}%` }}
++                          ref={needleElemRef}
++                          className="absolute -top-1 flex flex-col items-center transform -translate-x-1/2"
++                          style={{ left: `${isMilestoneSpinning ? needleValueRef.current : milestoneNeedleValue}%` }}
+                         >
+@@ -3779,5 +3792,8 @@
+                             setIsMilestoneSpinning(false);
++                            const finalValue = needleValueRef.current;
++                            setMilestoneNeedleValue(finalValue);
+                             
+                             // Determine prize based on final needle position
+                             let prize = 50;
+-                            if (milestoneNeedleValue >= 35 && milestoneNeedleValue <= 65) {
++                            if (finalValue >= 35 && finalValue <= 65) {
+                               prize = 150;
+-                            } else if (milestoneNeedleValue > 65) {
++                            } else if (finalValue > 65) {
+                               prize = 100;

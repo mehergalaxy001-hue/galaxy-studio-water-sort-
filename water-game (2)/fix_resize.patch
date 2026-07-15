@@ -1,0 +1,22 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -624,8 +624,12 @@
+   useEffect(() => {
++    let timeout: number;
+     const handleResize = () => {
+-      setWindowSize({
+-        width: window.innerWidth,
+-        height: window.innerHeight,
+-      });
++      clearTimeout(timeout);
++      timeout = window.setTimeout(() => {
++        setWindowSize({
++          width: window.innerWidth,
++          height: window.innerHeight,
++        });
++      }, 100);
+     };
+     window.addEventListener('resize', handleResize);
+-    return () => window.removeEventListener('resize', handleResize);
++    return () => { clearTimeout(timeout); window.removeEventListener('resize', handleResize); };
+   }, []);

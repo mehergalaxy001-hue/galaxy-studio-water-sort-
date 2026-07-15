@@ -1,0 +1,10 @@
+--- src/components/Bottle.tsx
++++ src/components/Bottle.tsx
+@@ -79,3 +79,2 @@
+ 
+-  // Generates different SVG paths for 10 vessel designs / structures or 100 procedural ones
+-  const getVesselPath = (style: string): string => {
+@@ -176,3 +175,3 @@
+-  };
+-
+-  const bottlePath = getVesselPath(vesselStyle);

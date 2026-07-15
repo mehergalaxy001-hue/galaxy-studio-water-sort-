@@ -1,0 +1,23 @@
+--- src/components/Bottle.tsx
++++ src/components/Bottle.tsx
+@@ -501,4 +501,18 @@
+ };
+ 
+-export const Bottle = React.memo(BottleComponent, (prev, next) => prev.bottle === next.bottle && prev.isSelected === next.isSelected && prev.isHintSource === next.isHintSource && prev.isHintTarget === next.isHintTarget && prev.pourAngle === next.pourAngle && prev.pourOffset === next.pourOffset && prev.isStreamActive === next.isStreamActive && prev.streamColor === next.streamColor && prev.vesselStyle === next.vesselStyle && prev.skinGlowColor === next.skinGlowColor && prev.isGiant === next.isGiant && prev.isCompact === next.isCompact && prev.isDarkTheme === next.isDarkTheme);
++export const Bottle = React.memo(BottleComponent, (prev, next) => {
++  return prev.bottle === next.bottle && 
++         prev.isSelected === next.isSelected && 
++         prev.isHintSource === next.isHintSource && 
++         prev.isHintTarget === next.isHintTarget && 
++         prev.pourAngle === next.pourAngle && 
++         prev.pourOffset.x === next.pourOffset.x && 
++         prev.pourOffset.y === next.pourOffset.y && 
++         prev.isStreamActive === next.isStreamActive && 
++         prev.streamColor === next.streamColor && 
++         prev.vesselStyle === next.vesselStyle && 
++         prev.skinGlowColor === next.skinGlowColor && 
++         prev.isGiant === next.isGiant && 
++         prev.isCompact === next.isCompact && 
++         prev.isDarkTheme === next.isDarkTheme &&
++         JSON.stringify(prev.animatingLayers) === JSON.stringify(next.animatingLayers);
++});

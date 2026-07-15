@@ -1,0 +1,101 @@
+  const runPourAnimation = (
+    sourceId: number,
+    targetId: number,
+    sourceBottle: BottleState,
+    targetBottle: BottleState,
+    isUndoAnim: boolean = false
+  ): Promise<{ nextSource: BottleState; nextTarget: BottleState }> => {
+    return new Promise((resolve) => {
+      // Calculate coordinates translation offsets
+      const sourceWrapper = document.getElementById(`bottle-wrapper-${sourceId}`);
+      const targetWrapper = document.getElementById(`bottle-wrapper-${targetId}`);
+
+      let dx = 0;
+      let dy = 0;
+      let sourceRect = { left: 0, top: 0, width: 60, height: 180 };
+
+      if (sourceWrapper && targetWrapper) {
+        const sRect = sourceWrapper.getBoundingClientRect();
+        const tRect = targetWrapper.getBoundingClientRect();
+        sourceRect = {
+          left: sRect.left,
+          top: sRect.top,
+          width: sRect.width,
+          height: sRect.height
+        };
+        dx = tRect.left - sRect.left;
+        dy = tRect.top - sRect.top;
+      } else {
+        const sourceIndex = bottles.findIndex((b) => b.id === sourceId);
+        const targetIndex = bottles.findIndex((b) => b.id === targetId);
+        dx = (targetIndex - sourceIndex) * 98;
+        dy = 0;
+      }
+
+      // Determine if target bottle is on the right side of the screen
+      const screenWidth = windowSize.width;
+      let targetLeftOnScreen = 0;
+      let targetLeft = 0;
+      if (targetWrapper) {
+        const tRect = targetWrapper.getBoundingClientRect();
+        targetLeftOnScreen = tRect.left + tRect.width / 2;
+        targetLeft = tRect.left;
+      } else {
+        const targetIndex = bottles.findIndex((b) => b.id === targetId);
+        targetLeftOnScreen = (targetIndex / bottles.length) * screenWidth;
+        targetLeft = targetLeftOnScreen - 30;
+      }
+
+      // If target is on the right half, or if putting it on the right would exceed boundaries, place pouring bottle on its left (isRight = true)
+      const bottleWidth = sourceRect.width || 60;
+      const bottleHeight = sourceRect.height || 180;
+      const requiredSpace = bottleHeight * 0.8; // Horizontal space needed for tilted bottle body
+
+      // Determine pouring side based on screen position to prevent edge overflow
+      let isRight = targetLeftOnScreen > screenWidth / 2;
+      if (targetLeftOnScreen < requiredSpace) {
+        isRight = false; // Target near left edge -> source pours from the right
+      } else if (targetLeftOnScreen > screenWidth - requiredSpace) {
+        isRight = true;  // Target near right edge -> source pours from the left
+      }
+
+      const baseAngle = isRight ? 60 : -60;
+      // Exact alignment of mouths
+      // Target bottle mouth is roughly at top center. Source bottle mouth is at its transform origin (50% 5%).
+      // We want to translate source so its mouth is right above target mouth.
+      // dx, dy is difference between their top-left corners.
+      // So dx, dy basically maps source top-left to target top-left.
+      // We want source mouth to be slightly offset from target mouth.
+      // Because we rotate around source mouth, translating by dx, dy puts source mouth exactly at target mouth.
+      // Let's add slight offsets so liquid pours INTO the mouth.
+      const shiftX = dx + (isRight ? -15 : 15);
+      const shiftY = dy - 40;
+
+      // Safe viewport boundary clamping logic to ensure bottle remains 100% visible
+      // limits layout to safe screen zone [10, windowWidth - 10] and [64, windowHeight - 80]
+      const safeMinX = 10 - sourceRect.left;
+      const safeMaxX = windowSize.width - bottleWidth - 10 - sourceRect.left;
+      const clampedShiftX = Math.max(safeMinX, Math.min(safeMaxX, shiftX));
+
+      const safeMinY = 64 - sourceRect.top;
+      const safeMaxY = windowSize.height - 80 - bottleHeight - sourceRect.top;
+      const clampedShiftY = Math.max(safeMinY, Math.min(safeMaxY, shiftY));
+
+      const topSourceLayer = sourceBottle.layers[sourceBottle.layers.length - 1];
+      const streamColorVal = topSourceLayer ? topSourceLayer.color : '';
+      setStreamColor(streamColorVal);
+
+      // Perform the game-logic pour to get final states and total units poured
+      const { source: nextSource, target: nextTarget, pouredUnits } = pour(sourceBottle, targetBottle);
+
+      // If no units were poured, abort immediately
+      if (pouredUnits <= 0) {
+        resolve({ nextSource, nextTarget });
+        return;
+      }
+
+      setIsPouring(true);
+      setIsRightPouring(isRight);
+      setPourSourceId(sourceId);
+      setPourTargetId(targetId);
+

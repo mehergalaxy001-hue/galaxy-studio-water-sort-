@@ -1,0 +1,22 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -5,2 +5,3 @@
+ 
++import React, { Suspense } from 'react';
+ import { useState, useEffect, useRef, useCallback } from 'react';
+@@ -36,6 +37,2 @@
+ import { Bottle } from './components/Bottle';
+-import { LevelSelector } from './components/LevelSelector';
+ import { Stats } from './components/Stats';
+-import { PrivacyAboutModal } from './components/PrivacyAboutModal';
+-import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
+-import { ShopModal } from './components/ShopModal';
+ import { BottleState, COLOR_PALETTE, WaterLayer } from './types';
+@@ -44,2 +41,7 @@
+ 
++const LevelSelector = React.lazy(() => import('./components/LevelSelector').then(m => ({ default: m.LevelSelector })));
++const ShopModal = React.lazy(() => import('./components/ShopModal').then(m => ({ default: m.ShopModal })));
++const PrivacyAboutModal = React.lazy(() => import('./components/PrivacyAboutModal').then(m => ({ default: m.PrivacyAboutModal })));
++const PrivacyPolicyModal = React.lazy(() => import('./components/PrivacyPolicyModal').then(m => ({ default: m.PrivacyPolicyModal })));
++
+ const ZERO_OFFSET = { x: 0, y: 0 };

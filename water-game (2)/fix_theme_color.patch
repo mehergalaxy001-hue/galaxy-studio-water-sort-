@@ -1,0 +1,18 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -775,6 +775,15 @@
+     return matched || THEMES[0];
+   });
+ 
++  useEffect(() => {
++    // Update theme-color meta tag for Android status bar
++    let metaThemeColor = document.querySelector("meta[name=theme-color]");
++    if (metaThemeColor) {
++      const isDark = activeTheme.id !== 'summer' && activeTheme.id !== 'pastel' && activeTheme.id !== 'pink';
++      metaThemeColor.setAttribute("content", isDark ? "#0f172a" : "#ffffff");
++    }
++  }, [activeTheme]);
++
+   const isDarkThemeActive = activeTheme.id !== 'summer' && activeTheme.id !== 'pastel' && activeTheme.id !== 'pink';
+ 
+   const [isMusicMuted, setIsMusicMuted] = useState<boolean>(() => {

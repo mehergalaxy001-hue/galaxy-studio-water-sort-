@@ -1,0 +1,51 @@
+--- src/components/Bottle.tsx
++++ src/components/Bottle.tsx
+@@ -341,21 +341,27 @@
+           {isStreamActive && streamColor && (
+             <>
++              {/* Subtle Ripples at the destination */}
++              <ellipse cx="50" cy={surfaceY} rx="20" ry="4" fill="none" stroke={streamColor} strokeWidth="2" opacity="0.8">
++                <animate attributeName="rx" values="10;30" dur="0.6s" repeatCount="indefinite" />
++                <animate attributeName="opacity" values="0.8;0" dur="0.6s" repeatCount="indefinite" />
++              </ellipse>
++              <ellipse cx="50" cy={surfaceY} rx="10" ry="2" fill="none" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.6">
++                <animate attributeName="rx" values="5;20" dur="0.6s" repeatCount="indefinite" begin="0.3s" />
++                <animate attributeName="opacity" values="0.6;0" dur="0.6s" repeatCount="indefinite" begin="0.3s" />
++              </ellipse>
++
+               {/* Outer thicker stream path */}
+               <path
+-                d={`M 50,-35 L 50,${surfaceY}`}
++                d={`M ${isRightPour ? 15 : 85},-60 Q 50,-10 50,${surfaceY}`}
+                 fill="none"
+                 stroke={streamColor}
+                 strokeWidth="11.5"
+                 strokeLinecap="round"
+                 strokeLinejoin="round"
+                 opacity="0.95"
+               />
+               {/* Inner shiny highlights for realistic fluid flow */}
+               <path
+-                d={`M 50,-35 L 50,${surfaceY}`}
++                d={`M ${isRightPour ? 15 : 85},-60 Q 50,-10 50,${surfaceY}`}
+                 fill="none"
+                 stroke="#FFFFFF"
+                 strokeWidth="3.5"
+                 strokeLinecap="round"
+                 strokeLinejoin="round"
+                 opacity="0.45"
+               />
++              
++              {/* Subtle bubbles rising up in the target bottle */}
++              <g opacity="0.7">
++                <circle cx="45" cy={surfaceY + 30} r="2.5" fill="#FFFFFF">
++                  <animate attributeName="cy" values={`${surfaceY + 40};${surfaceY}`} dur="0.8s" repeatCount="indefinite" />
++                  <animate attributeName="opacity" values="0;0.7;0" dur="0.8s" repeatCount="indefinite" />
++                </circle>
++                <circle cx="55" cy={surfaceY + 20} r="3.5" fill="#FFFFFF">
++                  <animate attributeName="cy" values={`${surfaceY + 30};${surfaceY}`} dur="1s" repeatCount="indefinite" begin="0.4s" />
++                  <animate attributeName="opacity" values="0;0.7;0" dur="1s" repeatCount="indefinite" begin="0.4s" />
++                </circle>
++              </g>
+             </>
+           )}

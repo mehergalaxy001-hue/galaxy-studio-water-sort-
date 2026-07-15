@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Fredoka", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom CSS animations for bubbles and stars */
+@keyframes bubbleFloat {
+  0% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-10px) scale(1.1); opacity: 0.6; }
+  100% { transform: translateY(-20px) scale(0.9); opacity: 0; }
+}
+
+@keyframes slowRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-slow-rotate {
+  animation: slowRotate 8s linear infinite;
+}
+
+/* Base custom interactive effects */
+.button-chunky-yellow {
+  background: #fbbf24;
+  color: #0f172a;
+  border-bottom: 4px solid #d97706;
+  border-radius: 1rem;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+.button-chunky-yellow:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.button-chunky-gray {
+  background: #334155;
+  color: #f8fafc;
+  border-bottom: 4px solid #1e293b;
+  border-radius: 1rem;
+  transition: all 0.15s ease-in-out;
+}
+.button-chunky-gray:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Summer vacation background doodle style - gorgeous warm beach day styling */
+.bg-summer-pattern {
+  background: #ffffff;
+  position: relative;
+}
+
+/* Cozy mountain forest starry skyline pattern */
+.bg-forest-stars {
+  background: radial-gradient(circle at center, #1e1b4b 0%, #030712 100%);
+  position: relative;
+}
+
+/* Warm cedar rustic cabin gradient */
+.bg-wood-cabin {
+  background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 60%, #fcd34d 100%);
+  position: relative;
+}
+
+/* Pastel Breeze pattern */
+.bg-pastel-breeze {
+  background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%);
+}
+
+/* Playful Coral Pink water splash pattern */
+.bg-playful-pink {
+  background: linear-gradient(135deg, #fbcfe8 0%, #fce7f3 40%, #ffedd5 100%);
+}
+
+/* Volcanic Fire / Obsidian Cave pattern */
+.bg-volcanic-fire {
+  background: linear-gradient(135deg, #0f172a 0%, #1c1917 50%, #7c2d12 100%);
+}
+
+/* Deep Sea Trench / Atlantis Abyss */
+.bg-deep-sea-trench {
+  background: linear-gradient(135deg, #020617 0%, #030712 50%, #0891b2 100%);
+}
+
+/* Aurora Borealis / Celestial Valley */
+.bg-aurora-borealis {
+  background: linear-gradient(135deg, #090d16 0%, #111827 50%, #10b981 100%);
+}
+
+/* Neon Cyberpunk / Tokyo Cityscape */
+.bg-neon-cyberpunk {
+  background: linear-gradient(135deg, #1e1b4b 0%, #1f082e 60%, #ec4899 100%);
+}
+
+/* Enchanted Emerald / Jade Forest */
+.bg-enchanted-emerald {
+  background: linear-gradient(135deg, #022c22 0%, #064e3b 65%, #10b981 100%);
+}
+
+/* Cosmic Space Nebula pattern */
+.bg-space-nebula {
+  background: linear-gradient(135deg, #090514 0%, #1a0b2e 50%, #701a75 100%);
+}
+
+/* Golden Desert Mirage pattern */
+.bg-golden-desert {
+  background: linear-gradient(135deg, #1c1303 0%, #451a03 50%, #d97706 100%);
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-dash {
+  animation: dash 0.8s linear infinite;
+}
+
+/* Hide native browser scrollbars universally and lock scrolling to prevent shifts */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overscroll-behavior: none !important;
+  -webkit-overflow-scrolling: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* 3D Bottle Showcase Rotation Animation */
+@keyframes rotate3D {
+  0% { transform: perspective(800px) rotateY(0deg); }
+  100% { transform: perspective(800px) rotateY(360deg); }
+}
+
+@keyframes spin3DFast {
+  0% { transform: perspective(800px) rotateY(0deg) scale(1.08); }
+  100% { transform: perspective(800px) rotateY(720deg) scale(1.08); }
+}
+
+.animate-3d-rotate {
+  animation: rotate3D 6.5s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-3d-spin-fast {
+  animation: spin3DFast 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  transform-style: preserve-3d;
+}
+
+*::-webkit-scrollbar { display: none !important; }
+-e * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+*::-webkit-scrollbar { display: none !important; }
+
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-anim-galaxy { background: linear-gradient(45deg, #0f0c29, #302b63, #24243e); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-ocean { background: linear-gradient(45deg, #020024, #090979, #00d4ff); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-sunset { background: linear-gradient(45deg, #4A00E0, #8E2DE2, #F00000, #DC281E); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-forest { background: linear-gradient(45deg, #134E5E, #71B280); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-ice { background: linear-gradient(45deg, #00c6ff, #0072ff); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-lava { background: linear-gradient(45deg, #1f0101, #7f0000, #ff0000); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-candy { background: linear-gradient(45deg, #ff7eb3, #ff758c, #ff7eb3); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-neon { background: linear-gradient(45deg, #000000, #434343, #ff00cc, #333399); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-space { background: linear-gradient(45deg, #000000, #434343, #000000); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-desert { background: linear-gradient(45deg, #ff9966, #ff5e62); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-night { background: linear-gradient(45deg, #141e30, #243b55); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-purple-dream { background: linear-gradient(45deg, #cc2b5e, #753a88); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-emerald { background: linear-gradient(45deg, #348F50, #56B4D3); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-royal-blue { background: linear-gradient(45deg, #141E30, #243B55); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }
+.bg-anim-golden-light { background: linear-gradient(45deg, #ffe259, #ffa751); background-size: 400% 400%; animation: gradient-pan 15s ease infinite; }

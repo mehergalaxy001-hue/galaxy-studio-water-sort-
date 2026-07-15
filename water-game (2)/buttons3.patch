@@ -1,0 +1,63 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -634,3 +634,3 @@
+   const availWidth = Math.min(windowSize.width, 576) - 32;
+-  const availHeight = Math.max(160, windowSize.height - 230); // Accurate space after subtracting header, stats and booster controls
++  const availHeight = Math.max(160, windowSize.height - 200); // Accurate space after subtracting header, stats and booster controls
+ 
+@@ -3502,3 +3502,3 @@
+               {/* ACTION BUTTONS */}
+-              <div className={`w-full max-w-xs mx-auto h-auto p-2 border rounded-full shadow-xl flex items-center justify-between gap-2 ${activeTheme.containerBg} backdrop-blur-md flex-none mb-2 md:mb-4 px-4 md:px-5`}>
++              <div className={`w-full max-w-[280px] mx-auto h-auto p-1.5 border rounded-full shadow-xl flex items-center justify-between gap-2 ${activeTheme.containerBg} backdrop-blur-md flex-none mb-2 px-3 md:px-4`}>
+                 {/* 1. TUBE ACTION */}
+@@ -3510,5 +3510,5 @@
+                   }}
+-                  className="w-10 h-10 md:w-11 md:h-11 flex items-center justify-center transition-all cursor-pointer rounded-full bg-gradient-to-tr from-cyan-400 to-sky-500 text-neutral-950 border-[2px] border-cyan-200/50 shadow-md shadow-cyan-500/30 hover:scale-105 active:scale-95"
++                  className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center transition-all cursor-pointer rounded-full bg-gradient-to-tr from-cyan-400 to-sky-500 text-neutral-950 border-2 border-cyan-200/50 shadow shadow-cyan-500/30 hover:scale-105 active:scale-95"
+                   title="Unlock auxiliary Tube (1k coins)"
+                 >
+-                  <PlusCircle className="w-5 h-5 md:w-[22px] md:h-[22px] stroke-[2.5]" />
++                  <PlusCircle className="w-4 h-4 md:w-[18px] md:h-[18px] stroke-[2.5]" />
+                 </button>
+ 
+                 {/* 2. UNDO ACTION */}
+@@ -3519,6 +3519,6 @@
+                   onClick={handleUndo}
+-                  className={`w-10 h-10 md:w-11 md:h-11 flex items-center justify-center transition-all cursor-pointer rounded-full border-[2px] shadow-md ${
++                  className={`w-8 h-8 md:w-9 md:h-9 flex items-center justify-center transition-all cursor-pointer rounded-full border-2 shadow ${
+                     history.length > 0
+                       ? 'bg-gradient-to-tr from-amber-400 to-yellow-300 text-neutral-950 border-amber-200/50 shadow-amber-500/30 hover:scale-105 active:scale-95'
+-                      : 'bg-neutral-800/60 text-neutral-500 border-neutral-700/50 shadow-none opacity-70 cursor-not-allowed'
++                      : 'bg-neutral-800/60 text-neutral-500 border-neutral-700/50 shadow-none opacity-60 cursor-not-allowed'
+                   }`}
+                   title="Undo last move (50 coins)"
+                 >
+-                  <Undo className="w-5 h-5 md:w-[22px] md:h-[22px] stroke-[2.5]" />
++                  <Undo className="w-4 h-4 md:w-[18px] md:h-[18px] stroke-[2.5]" />
+                 </button>
+ 
+                 {/* 3. HINT ACTION */}
+@@ -3539,8 +3539,8 @@
+                   }}
+-                  className={`w-10 h-10 md:w-11 md:h-11 flex items-center justify-center transition-all cursor-pointer rounded-full border-[2px] shadow-md hover:scale-105 active:scale-95 ${
++                  className={`w-8 h-8 md:w-9 md:h-9 flex items-center justify-center transition-all cursor-pointer rounded-full border-2 shadow hover:scale-105 active:scale-95 ${
+                     isHintActive
+                       ? 'bg-emerald-500 text-white border-emerald-300/50 shadow-emerald-500/40 animate-pulse'
+                       : 'bg-gradient-to-tr from-amber-400 to-yellow-300 text-neutral-950 border-amber-200/50 shadow-amber-500/30'
+                   }`}
+                   title="Show visual hints (200 coins)"
+                 >
+-                  <Lightbulb className="w-5 h-5 md:w-[22px] md:h-[22px] stroke-[2.5]" />
++                  <Lightbulb className="w-4 h-4 md:w-[18px] md:h-[18px] stroke-[2.5]" />
+                 </button>
+ 
+                 {/* 4. SKIP ACTION */}
+@@ -3554,6 +3554,6 @@
+                   }}
+-                  className="w-10 h-10 md:w-11 md:h-11 flex items-center justify-center transition-all cursor-pointer rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-white border-[2px] border-purple-300/50 shadow-md shadow-purple-500/30 hover:scale-105 active:scale-95"
++                  className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center transition-all cursor-pointer rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-white border-2 border-purple-300/50 shadow shadow-purple-500/30 hover:scale-105 active:scale-95"
+                   title="Skip level (2k coins)"
+                 >
+-                  <ArrowRight className="w-5 h-5 md:w-[22px] md:h-[22px] stroke-[2.5]" />
++                  <ArrowRight className="w-4 h-4 md:w-[18px] md:h-[18px] stroke-[2.5]" />
+                 </button>

@@ -1,0 +1,31 @@
+--- src/App.tsx
++++ src/App.tsx
+@@ -714,6 +714,29 @@
+   const [status, setStatus] = useState<'playing' | 'won' | 'home' | 'level-select'>('home');
+   const [addedExtraBottle, setAddedExtraBottle] = useState<boolean>(false);
+   const [isTransitioningToWin, setIsTransitioningToWin] = useState<boolean>(false);
++  const [showExitConfirm, setShowExitConfirm] = useState<boolean>(false);
++
++  // Handle Android back button correctly
++  useEffect(() => {
++    window.history.pushState({ page: 'game' }, '', window.location.href);
++    const handlePopState = (e: PopStateEvent) => {
++      window.history.pushState({ page: 'game' }, '', window.location.href);
++      setStatus(currentStatus => {
++        if (currentStatus === 'home') {
++          setShowExitConfirm(true);
++          return currentStatus;
++        } else if (currentStatus === 'playing' || currentStatus === 'won') {
++          return 'level-select';
++        } else if (currentStatus === 'level-select') {
++          return 'home';
++        }
++        return currentStatus;
++      });
++    };
++    window.addEventListener('popstate', handlePopState);
++    return () => window.removeEventListener('popstate', handlePopState);
++  }, []);
+ 
+   // Oscillation effect for the needle kanta spinner
+   useEffect(() => {

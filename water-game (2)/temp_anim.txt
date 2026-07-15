@@ -1,0 +1,75 @@
+      // Timing configuration scaled dynamically by gameSpeed to enable smooth, natural animations:
+      const phase1LiftDuration = Math.max(20, Math.round(300 / gameSpeed));
+      const phase1MoveDuration = Math.max(20, Math.round(400 / gameSpeed));
+      const phase1TiltDuration = Math.max(20, Math.round(450 / gameSpeed));
+      const phase1Duration = phase1LiftDuration + phase1MoveDuration + phase1TiltDuration;
+      const phase2Duration = Math.max(30, Math.round(1200 / gameSpeed)); // Clear, slower pouring
+      const phase3Duration = Math.max(10, Math.round(300 / gameSpeed)); // 300ms pause tail fall
+      const phase4Duration = Math.max(30, Math.round(600 / gameSpeed)); // Return speed
+
+      const easeInOutCubic = (t: number) => {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      };
+
+      const startTime = performance.now();
+
+      const animate = (now: number) => {
+        const elapsed = now - startTime;
+
+        const isCompact = bottles.length >= 6;
+        const startY = isCompact ? -16 : -28;
+        const targetY = Math.min(-75, clampedShiftY - 30); // Dramatic lift up before moving laterally
+
+        if (elapsed < phase1Duration) {
+          if (elapsed < phase1LiftDuration) {
+            // Step 1: Smooth vertical lift upward starting from the selected height
+            const p = easeInOutCubic(elapsed / phase1LiftDuration);
+            const liftY = startY + p * (targetY - startY);
+            // Clamp lift to not exceed upper screen edge
+            const clampedLiftY = Math.max(safeMinY, liftY);
+            setPourOffset({ x: 0, y: clampedLiftY });
+            setPourAngle(0);
+          } else if (elapsed < phase1LiftDuration + phase1MoveDuration) {
+            // Step 2: Smooth move laterally and vertically from lift peak to target pour offset
+            const moveElapsed = elapsed - phase1LiftDuration;
+            const p = easeInOutCubic(moveElapsed / phase1MoveDuration);
+            const initialLiftY = Math.max(safeMinY, targetY);
+            setPourOffset({
+              x: p * clampedShiftX,
+              y: initialLiftY + p * (clampedShiftY - initialLiftY),
+            });
+            setPourAngle(0);
+          } else {
+            // Step 3: Smooth tilt once aligned with target mouth
+            const tiltElapsed = elapsed - phase1LiftDuration - phase1MoveDuration;
+            const p = easeInOutCubic(tiltElapsed / phase1TiltDuration);
+            setPourOffset({ x: clampedShiftX, y: clampedShiftY });
+            setPourAngle(p * baseAngle);
+          }
+          
+          // No water flow or level updates yet
+          setAnimatingSourceLayers(sourceBottle.layers);
+          setAnimatingTargetLayers(targetBottle.layers);
+          setIsStreamActive(false);
+
+          requestAnimationFrame(animate);
+        } else if (elapsed < phase1Duration + phase2Duration) {
+          // PHASE 2: Pouring flow with perfect easeInOut level sync
+          setIsStreamActive(true);
+
+          // Play pouring sound immediately when liquid starts transferring (Phase 2)
+          if (!pourAudioHandleRef.current) {
+            pourAudioHandleRef.current = audio.startPour();
+          }
+
+          const flowElapsed = elapsed - phase1Duration;
+          const ratio = Math.min(1, flowElapsed / phase2Duration);
+          const easeP = easeInOutCubic(ratio); // Use easeInOut interpolation for natural motion!
+
+          // Smoothly rotate slightly deeper from base angle (45°) as the liquid level drains
+          const deeperAngle = isRight ? 60 : -60;
+          setPourAngle(baseAngle + easeP * (deeperAngle - baseAngle));
+          setPourOffset({ x: clampedShiftX, y: clampedShiftY });
+
+          // Helper function for source interpolation with zero lag
+          const getSourceInterpolated = (volToRemove: number) => {
